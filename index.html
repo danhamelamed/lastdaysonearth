@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amelia's Last Days</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #fdf6e3, #f5f3ff);
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-center items-center h-screen text-center px-4">
+  <h1 class="text-4xl md:text-6xl font-bold text-purple-700 mb-8">Amelia's Last Days</h1>
+  
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-4 text-purple-900 text-2xl md:text-4xl font-semibold">
+    <div>
+      <div id="months" class="text-6xl md:text-7xl">20</div>
+      <div>Months</div>
+    </div>
+    <div>
+      <div id="days" class="text-6xl md:text-7xl">0</div>
+      <div>Days</div>
+    </div>
+    <div>
+      <div id="hours" class="text-6xl md:text-7xl">0</div>
+      <div>Hours</div>
+    </div>
+    <div>
+      <div id="minutes" class="text-6xl md:text-7xl">0</div>
+      <div>Minutes</div>
+    </div>
+    <div>
+      <div id="seconds" class="text-6xl md:text-7xl">0</div>
+      <div>Seconds</div>
+    </div>
+  </div>
+
+  <script>
+    const startDate = new Date();
+    const endDate = new Date(startDate);
+    endDate.setMonth(endDate.getMonth() + 20); // <--- CAMBIO AQUÍ
+
+    function updateCountdown() {
+      const now = new Date();
+      let totalSeconds = Math.floor((endDate - now) / 1000);
+
+      if (totalSeconds < 0) {
+        totalSeconds = 0;
+      }
+
+      const months = Math.floor(totalSeconds / (30 * 24 * 3600));
+      const days = Math.floor((totalSeconds % (30 * 24 * 3600)) / (24 * 3600));
+      const hours = Math.floor((totalSeconds % (24 * 3600)) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById("months").textContent = months;
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours.toString().padStart(2, '0');
+      document.getElementById("minutes").textContent = minutes.toString().padStart(2, '0');
+      document.getElementById("seconds").textContent = seconds.toString().padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
